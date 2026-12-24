@@ -88,25 +88,22 @@ internal static partial class ShippedText
     private static partial Regex FidelityComparison();
 
     /// <summary>
-    /// The association named without the qualifier that says it does not exist yet.
+    /// Rendlio presented as the work of an association.
     /// </summary>
     /// <remarks>
-    /// Stating who is behind Rendlio is optional; stating it as though the association were already
-    /// registered is not a wording preference but a claim that is not true today. The qualifier is
-    /// the whole difference, and dropping it is a one-word edit that reads perfectly well — which
-    /// is exactly why nothing but a guard would catch it. Matched as a negative lookahead rather
-    /// than by requiring the full phrase somewhere on the page, so a page that names the
-    /// association twice cannot satisfy the rule once and breach it in the other place.
+    /// One private person makes and maintains Rendlio. Earlier pages named an association, so the old
+    /// sentence is the one a later edit could bring back, and a reader who wants to know who they are
+    /// installing from would be told something untrue.
     /// <para>
     /// Every gap is <c>[ \t]+</c>, including the one inside the name itself — see the note on
     /// <see cref="Unwrap"/>. A literal space there is not a false alarm waiting to happen but a
     /// hole: a hard break between "Swiss" and "association" stops the rule matching at all, and the
-    /// unqualified claim it exists to catch goes through unreported.
+    /// claim it exists to catch goes through unreported.
     /// </para>
     /// </remarks>
-    [GeneratedRegex(@"\bSwiss[ \t]+association\b(?![ \t]+in[ \t]+formation\b)",
+    [GeneratedRegex(@"\bSwiss[ \t]+association\b",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
-    private static partial Regex UnformedAssociation();
+    private static partial Regex MadeByAnAssociation();
 
     /// <summary>A single newline inside a paragraph, as opposed to a paragraph break.</summary>
     /// <remarks>
@@ -171,10 +168,10 @@ internal static partial class ShippedText
                 $"{documentPath}: says '{match.Value}'; how rendering fidelity is assured is not something these pages describe.");
         }
 
-        foreach (Match match in UnformedAssociation().Matches(unwrapped))
+        foreach (Match match in MadeByAnAssociation().Matches(unwrapped))
         {
             violations.Add(
-                $"{documentPath}: says '{match.Value}', which presents as existing something that is in formation.");
+                $"{documentPath}: says '{match.Value}', but one private person makes and maintains Rendlio.");
         }
 
         // Same definition the shipped diagnostic text is held to — see AnalyzerConventions.

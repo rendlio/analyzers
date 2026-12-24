@@ -154,4 +154,4 @@ analyzers puts you under Apache-2.0 and nothing else.
 
 ## About
 
-Rendlio is built by a Swiss association in formation, with profits pledged to charities.
+Rendlio is made and maintained by Dimitrie Vatra, a private individual in Switzerland.
