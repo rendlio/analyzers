@@ -30,8 +30,9 @@
 name: ci
 
 on:
+  # ci/**: one throwaway commit per change that is not merged yet, tested before it lands.
   push:
-    branches: [main]
+    branches: [main, 'ci/**']
   pull_request:
 
 # Least privilege: this workflow only reads the repository.
